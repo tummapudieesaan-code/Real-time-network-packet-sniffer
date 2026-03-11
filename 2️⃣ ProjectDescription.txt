@@ -1,0 +1,60 @@
+PROJECT TITLE:
+Real-Time Network Packet Sniffer using Python
+
+PROJECT DOMAIN:
+Cybersecurity / Network Security
+
+PROJECT DESCRIPTION:
+
+The Real-Time Network Packet Sniffer is a cybersecurity monitoring tool developed using Python. 
+The purpose of this project is to capture and analyze network packets traveling through a system's network interface in real time.
+
+A network packet is a small unit of data transmitted across a network. Monitoring these packets is essential for understanding network behavior, detecting malicious activity, and troubleshooting network problems.
+
+This project uses the Python library "Scapy", which is a powerful packet manipulation and network analysis library. Scapy allows the program to intercept live packets and extract meaningful information from them.
+
+The packet sniffer listens to network traffic through a selected network interface and processes each captured packet. For every packet received, the program extracts key networking details such as:
+
+• Source IP Address  
+• Destination IP Address  
+• Protocol Type (TCP or UDP)
+
+The extracted information is then displayed in the terminal in real time. This allows the user to observe network communications happening on the system instantly.
+
+This project demonstrates practical knowledge of:
+
+• Network packet structure  
+• TCP/IP protocols  
+• Real-time packet capture  
+• Network monitoring techniques  
+• Basic cybersecurity analysis
+
+Real-time packet sniffers are widely used in professional cybersecurity tools such as Wireshark, intrusion detection systems, and network monitoring platforms.
+
+This project is a simplified implementation designed for educational purposes, helping students understand how network traffic inspection works internally.
+
+FEATURES:
+
+1. Real-time packet capturing
+2. Protocol identification (TCP/UDP)
+3. Source and destination IP detection
+4. Lightweight and fast execution
+5. Continuous monitoring of network traffic
+
+LIMITATIONS:
+
+• Does not decode packet payload
+• Does not support graphical visualization
+• Requires administrative privileges to capture packets
+
+FUTURE IMPROVEMENTS:
+
+• Add packet payload inspection
+• Implement packet filtering
+• Add GUI dashboard
+• Log captured packets into files
+• Detect suspicious traffic patterns
+
+CONCLUSION:
+
+The Real-Time Network Packet Sniffer provides a foundational understanding of network traffic monitoring. It demonstrates how cybersecurity professionals analyze network packets to maintain secure systems and detect potential threats.

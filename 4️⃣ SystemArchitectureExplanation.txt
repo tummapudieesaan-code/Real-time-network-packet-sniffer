@@ -1,0 +1,124 @@
+SYSTEM ARCHITECTURE EXPLANATION
+Real-Time Network Packet Sniffer
+
+INTRODUCTION
+
+The system architecture of the Real-Time Network Packet Sniffer defines how different components of the system interact to capture, process, and display network packets.
+
+The architecture is designed as a simple layered pipeline consisting of four main components.
+
+SYSTEM COMPONENTS
+
+1. Network Interface Layer
+2. Packet Capture Engine
+3. Packet Processing Module
+4. Output Display Module
+
+------------------------------------
+
+1. NETWORK INTERFACE LAYER
+
+This is the physical and logical network interface through which network packets enter the system.
+
+Examples:
+• Ethernet adapter
+• Wi-Fi adapter
+• Virtual network interface
+
+The network interface continuously receives incoming and outgoing packets from the network.
+
+------------------------------------
+
+2. PACKET CAPTURE ENGINE
+
+The packet capture engine is responsible for intercepting packets from the network interface.
+
+In this project, the packet capture engine is implemented using the Scapy library.
+
+Functions of this module:
+
+• Listening to network traffic
+• Capturing packets in real time
+• Passing captured packets to the processing module
+
+------------------------------------
+
+3. PACKET PROCESSING MODULE
+
+This module analyzes captured packets and extracts meaningful information.
+
+Operations performed:
+
+1. Check packet structure
+2. Identify packet layers
+3. Extract networking fields
+
+Important packet fields extracted:
+
+• Source IP Address
+• Destination IP Address
+• Protocol Type
+
+The processing module determines whether the packet uses:
+
+• TCP protocol
+• UDP protocol
+• Other protocols
+
+------------------------------------
+
+4. OUTPUT DISPLAY MODULE
+
+The output module displays analyzed packet data to the user.
+
+Information displayed:
+
+• Source IP
+• Destination IP
+• Protocol type
+
+The information is printed in real-time in the terminal window.
+
+------------------------------------
+
+DATA FLOW
+
+Network Traffic
+      ↓
+Network Interface
+      ↓
+Packet Capture Engine (Scapy Sniffer)
+      ↓
+Packet Processing Module
+      ↓
+Output Display (Terminal Logs)
+
+------------------------------------
+
+SYSTEM REQUIREMENTS
+
+Hardware Requirements
+
+• Standard computer
+• Network interface card
+• Internet connection
+
+Software Requirements
+
+• Python 3.8 or higher
+• Scapy library
+• Operating System (Linux / Windows / Mac)
+
+------------------------------------
+
+SECURITY CONSIDERATIONS
+
+• Packet sniffing requires administrative privileges.
+• Captured packets should only be used for educational purposes.
+• Monitoring networks without authorization may violate privacy laws.
+
+------------------------------------
+
+CONCLUSION
+
+The architecture of this system enables real-time monitoring of network packets by integrating packet capture and analysis within a lightweight Python script. This modular structure allows easy extension of features such as packet filtering, payload analysis, and intrusion detection.

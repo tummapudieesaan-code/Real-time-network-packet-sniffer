@@ -1,0 +1,49 @@
+PROJECT TITLE: Real-Time Network Packet Sniffer
+LANGUAGE: Python
+LIBRARY USED: Scapy
+
+ALGORITHM EXPLANATION
+
+Step 1: Start the program execution.
+
+Step 2: Import the required libraries.
+        - Import scapy library which allows capturing and analyzing network packets.
+        - Import IP, TCP, and UDP protocol layers from scapy.
+
+Step 3: Initialize the packet sniffer.
+        - Configure the network interface that will capture packets.
+        - Set the sniffing mode to real-time monitoring.
+
+Step 4: Define a packet processing function.
+        - Create a function that will be triggered every time a packet is captured.
+        - The function receives a packet object as input.
+
+Step 5: Check whether the packet contains an IP layer.
+        - If the packet does not contain IP, ignore the packet.
+        - If IP layer exists, extract the source and destination IP addresses.
+
+Step 6: Extract source IP address.
+        - Read the IP source field from the packet.
+
+Step 7: Extract destination IP address.
+        - Read the IP destination field from the packet.
+
+Step 8: Identify the protocol used by the packet.
+        - Check if the packet contains TCP layer.
+        - If yes, set protocol as TCP.
+        - Else check if the packet contains UDP layer.
+        - If yes, set protocol as UDP.
+        - Otherwise mark protocol as OTHER.
+
+Step 9: Display packet information.
+        - Print Source IP Address
+        - Print Destination IP Address
+        - Print Protocol Type
+
+Step 10: Continue sniffing packets continuously.
+
+Step 11: Repeat Steps 4 to 9 for every incoming packet.
+
+Step 12: Stop the program only when the user manually interrupts execution.
+
+Step 13: End the program.

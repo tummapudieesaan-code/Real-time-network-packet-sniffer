@@ -1,0 +1,85 @@
+# AI Resume Screening System - Walkthrough
+
+## What Was Built
+
+A complete Python-based AI Resume Screening System that automatically parses PDF resumes, compares them against a job description using NLP and TF-IDF vectorization, and ranks candidates by cosine similarity.
+
+## Project Structure
+
+```
+AI Resume Screening System/
+├── resumes/
+│   ├── resume1_rajesh_python_dev.pdf
+│   ├── resume2_priya_java_dev.pdf
+│   └── resume3_amit_data_analyst.pdf
+├── main.py                  # Entry point
+├── resume_parser.py         # PDF text extraction
+├── similarity_engine.py     # NLP preprocessing + TF-IDF + cosine similarity
+├── job_description.txt      # Sample job description
+├── generate_sample_resumes.py  # Helper to create test PDFs
+└── requirements.txt         # Dependencies
+```
+
+## Files Created
+
+| File | Purpose |
+|------|---------|
+| [resume_parser.py](file:///c:/Users/lenovo/OneDrive/Desktop/AI%20Resume%20Screening%20System/resume_parser.py) | Extracts text from PDF resumes using PyPDF2 |
+| [similarity_engine.py](file:///c:/Users/lenovo/OneDrive/Desktop/AI%20Resume%20Screening%20System/similarity_engine.py) | Text preprocessing (lowercase, punctuation removal, stop words, tokenization), TF-IDF vectorization, cosine similarity |
+| [main.py](file:///c:/Users/lenovo/OneDrive/Desktop/AI%20Resume%20Screening%20System/main.py) | Main entry point — orchestrates the pipeline and displays ranked results |
+| [job_description.txt](file:///c:/Users/lenovo/OneDrive/Desktop/AI%20Resume%20Screening%20System/job_description.txt) | Sample Python/ML developer job description |
+| [generate_sample_resumes.py](file:///c:/Users/lenovo/OneDrive/Desktop/AI%20Resume%20Screening%20System/generate_sample_resumes.py) | Creates 3 sample PDF resumes for testing |
+| [requirements.txt](file:///c:/Users/lenovo/OneDrive/Desktop/AI%20Resume%20Screening%20System/requirements.txt) | Python dependencies |
+
+## How to Run
+
+```bash
+# Install dependencies
+py -m pip install -r requirements.txt
+
+# Generate sample resumes (already done)
+py generate_sample_resumes.py
+
+# Run the screening system
+py main.py
+```
+
+## Verified Output
+
+```
+=======================================================
+     AI RESUME SCREENING SYSTEM
+=======================================================
+
+[1] Loading job description from 'job_description.txt' ...
+    -> 875 characters loaded.
+
+[2] Loading resumes from 'resumes/' folder ...
+  Parsing: resume1_rajesh_python_dev.pdf ... OK
+  Parsing: resume2_priya_java_dev.pdf ... OK
+  Parsing: resume3_amit_data_analyst.pdf ... OK
+    -> 3 resume(s) loaded successfully.
+
+[3] Computing similarity scores ...
+
+=======================================================
+        AI RESUME SCREENING - RESULTS
+=======================================================
+
+  Rank   Resume File                     Match %
+  ------------------------------------------------
+  1      resume1_rajesh_python_dev.pdf   42.05%  ########
+  2      resume3_amit_data_analyst.pdf   28.79%  #####
+  3      resume2_priya_java_dev.pdf      10.75%  ##
+
+=======================================================
+
+  * Best Match: resume1_rajesh_python_dev.pdf (42.05%)
+```
+
+## Validation
+
+- **Correct ranking**: Python/ML developer ranked #1 (42.05%) for a Python/ML job description
+- **Logical ordering**: Data Analyst #2 (28.79% — some overlapping Python/pandas skills), Java dev #3 (10.75% — least overlap)
+- **No errors or tracebacks** during execution
+- **All 3 sample resumes** parsed and scored successfully

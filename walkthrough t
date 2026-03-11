@@ -1,0 +1,63 @@
+# Smart-Travel RAG Itinerary Generator — Walkthrough
+
+## What Was Built
+
+A complete Python-based **Retrieval-Augmented Generation (RAG)** travel assistant with both **CLI** and **Web** interfaces.
+
+## Files Created
+
+| File | Purpose |
+|------|---------|
+| [main.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/main.py) | Core RAG engine + interactive CLI |
+| [app.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/app.py) | Flask web server |
+| [config.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/config.py) | API keys, model config, prompts, stop words |
+| [travel_data.txt](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/travel_data.txt) | Knowledge base (60 J&K travel entries) |
+| [requirements.txt](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/requirements.txt) | Python dependencies |
+| [templates/index.html](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/templates/index.html) | Web chat UI template |
+| [static/style.css](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/static/style.css) | Premium dark theme CSS |
+| [static/script.js](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/static/script.js) | Frontend chat logic |
+| [README.md](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/README.md) | Setup & usage documentation |
+| [.env.example](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/.env.example) | Environment variable template |
+| [test_core.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/test_core.py) | Automated test script |
+
+## Architecture
+
+```
+User Query → QueryProcessor → Retriever (TF-IDF) → PromptBuilder → Gemini API → Response
+```
+
+Key classes in [main.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/main.py):
+- **KnowledgeBase** — loads and preprocesses [travel_data.txt](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/travel_data.txt)
+- **QueryProcessor** — normalizes queries, extracts keywords, removes stop words
+- **Retriever** — TF-IDF scoring with keyword coverage bonus
+- **PromptBuilder** — combines context + query into structured LLM prompt
+- **GeminiClient** — handles Gemini API communication with error handling
+- **RAGEngine** — orchestrates the full pipeline
+
+## Verification Results
+
+**22/22 tests passed** via [test_core.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/test_core.py):
+
+| Test | Result |
+|------|--------|
+| Knowledge Base loads 60 entries | ✅ |
+| Query processing & keyword extraction | ✅ |
+| Trip query retrieval (8 results) | ✅ |
+| Hidden places retrieval | ✅ |
+| Food/cuisine retrieval | ✅ |
+| Gulmarg skiing retrieval | ✅ |
+| Prompt construction | ✅ |
+| Flask & Gemini imports | ✅ |
+
+## How to Run
+
+```bash
+# Set API key
+set GEMINI_API_KEY=your_key_here
+
+# CLI mode
+py main.py
+
+# Web mode (opens at http://localhost:5000)
+py app.py
+```

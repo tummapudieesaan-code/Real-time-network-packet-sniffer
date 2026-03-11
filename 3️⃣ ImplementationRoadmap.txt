@@ -1,0 +1,99 @@
+IMPLEMENTATION ROADMAP
+Real-Time Network Packet Sniffer
+
+Phase 1: Environment Setup
+
+Step 1: Install Python
+        - Download Python from python.org
+        - Install Python 3.8 or later
+
+Step 2: Install required library
+        - Open terminal or command prompt
+        - Run the command:
+
+          pip install scapy
+
+Step 3: Verify installation
+        - Open Python interpreter
+        - Run:
+
+          import scapy
+
+Phase 2: Project Structure Setup
+
+Create the following project folder structure:
+
+PacketSnifferProject
+|
+|-- packet_sniffer.py
+|-- AlgorithmExplanation.txt
+|-- ProjectDescription.txt
+|-- ImplementationRoadmap.txt
+|-- SystemArchitectureExplanation.txt
+|-- README.md
+
+Phase 3: Writing the Core Program
+
+Step 1: Import Scapy library
+
+Step 2: Define packet processing function
+
+Step 3: Check packet layers
+        - IP Layer
+        - TCP Layer
+        - UDP Layer
+
+Step 4: Extract packet details
+        - Source IP
+        - Destination IP
+        - Protocol type
+
+Step 5: Print packet information in formatted output
+
+Step 6: Initialize packet sniffing function
+        - Use scapy sniff()
+
+Step 7: Set callback function
+        - Pass packet processing function
+
+Step 8: Enable continuous packet monitoring
+
+Phase 4: Testing
+
+Step 1: Run the script with administrative privileges
+
+Step 2: Generate network traffic
+        - Open websites
+        - Ping external servers
+        - Download files
+
+Step 3: Observe real-time packet logs
+
+Step 4: Verify output
+        - Check IP addresses
+        - Confirm protocol detection
+
+Phase 5: Debugging
+
+Check for:
+
+• Missing protocol detection
+• Packet parsing errors
+• Permission issues
+
+Phase 6: Documentation
+
+Prepare documentation files including:
+
+• Algorithm explanation
+• System architecture
+• Project description
+• Implementation roadmap
+
+Phase 7: Final Demonstration
+
+Run the packet sniffer and show:
+
+• Real-time packet capture
+• Source and destination IP detection
+• TCP/UDP protocol identification

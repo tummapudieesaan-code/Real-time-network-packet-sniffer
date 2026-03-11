@@ -1,0 +1,86 @@
+# Smart-Travel RAG Itinerary Generator - Implementation Plan
+
+## Overview
+
+Build a complete Python-based RAG (Retrieval-Augmented Generation) travel itinerary generator that:
+1. Loads a curated travel knowledge base from `travel_data.txt`
+2. Accepts user travel queries via an interactive CLI
+3. Retrieves relevant travel info using TF-IDF keyword matching
+4. Constructs a prompt combining query + retrieved context
+5. Sends to **Google Gemini API** and displays the generated itinerary
+6. Also provides a beautiful **web interface** using Flask
+
+## Proposed Changes
+
+### Knowledge Base
+
+#### [NEW] [travel_data.txt](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/travel_data.txt)
+- Comprehensive travel knowledge base with **50+ entries** covering Jammu & Kashmir
+- Destinations: Srinagar, Gulmarg, Pahalgam, Sonamarg, Yusmarg, Doodhpathri, Gurez Valley, etc.
+- Categories: attractions, activities, food, culture, travel tips, seasonal advice, hidden gems
+
+---
+
+### Core Application
+
+#### [NEW] [config.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/config.py)
+- API key management (from environment variable `GEMINI_API_KEY`)
+- Model configuration constants (model name, temperature, top-k results)
+- File paths and prompt templates
+
+#### [NEW] [main.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/main.py)
+- **KnowledgeBase class**: Loads `travel_data.txt`, splits into sentences, preprocesses text
+- **QueryProcessor class**: Normalizes user query (lowercase, remove punctuation, extract keywords)
+- **Retriever class**: TF-IDF-based keyword matching to rank and select top-N relevant sentences
+- **PromptBuilder class**: Constructs structured prompt combining context + user query
+- **GeminiClient class**: Sends prompt to Google Gemini API, handles errors gracefully
+- **Main loop**: Interactive CLI with conversation history, retry, and exit commands
+
+---
+
+### Web Interface
+
+#### [NEW] [app.py](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/app.py)
+- Flask web server with REST API endpoint `/api/generate`
+- Serves the web frontend
+- Reuses the same RAG engine classes from `main.py`
+
+#### [NEW] [templates/index.html](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/templates/index.html)
+- Beautiful, modern single-page web UI
+- Chat-style interface for travel queries
+- Dark mode with vibrant gradient accents
+- Responsive design with animations
+
+#### [NEW] [static/style.css](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/static/style.css)
+- Premium dark theme styling
+- Glassmorphism effects, smooth animations
+- Mobile-responsive layout
+
+#### [NEW] [static/script.js](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/static/script.js)
+- Handles chat interaction, API calls, message rendering
+- Markdown rendering for itinerary output
+- Loading states and error handling
+
+---
+
+### Project Files
+
+#### [NEW] [requirements.txt](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/requirements.txt)
+- `google-generativeai`, `flask`, `python-dotenv`
+
+#### [NEW] [README.md](file:///c:/Users/lenovo/OneDrive/Desktop/Smart-Travel%20RAG%20Itinerary%20Generator/README.md)
+- Project overview, setup instructions, usage guide
+
+## Verification Plan
+
+### Automated Tests
+Run a test script to verify core logic without API calls:
+```
+cd "c:\Users\lenovo\OneDrive\Desktop\Smart-Travel RAG Itinerary Generator"
+python -c "from main import KnowledgeBase, QueryProcessor, Retriever; kb = KnowledgeBase(); kb.load(); qp = QueryProcessor(); q = qp.process('hidden places in Kashmir'); r = Retriever(kb); results = r.retrieve(q); print(f'Retrieved {len(results)} results'); assert len(results) > 0; print('ALL TESTS PASSED')"
+```
+
+### Manual Verification
+1. **CLI Mode**: Run `python main.py`, enter a query like "Plan a 2-day trip in Kashmir", verify itinerary output
+2. **Web Mode**: Run `python app.py`, open `http://localhost:5000` in browser, test the chat interface
+3. Both require a valid `GEMINI_API_KEY` environment variable to be set

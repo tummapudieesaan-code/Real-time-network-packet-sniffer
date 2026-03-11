@@ -1,0 +1,53 @@
+# Mood-Map Travel Curator – Implementation Plan
+
+A Streamlit-based AI travel recommendation system that maps user emotions to Jammu & Kashmir destinations using Google Gemini API. The system asks "How do you want to feel?" and generates personalized travel recommendations with psychological reasoning.
+
+## User Review Required
+
+> [!IMPORTANT]
+> This project uses **Google Gemini API** (free tier). You will need a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). The key will be entered directly in the Streamlit sidebar — no `.env` file setup needed.
+
+## Proposed Changes
+
+### Emotion-Location Knowledge Base
+
+#### [NEW] [jk_emotion_locations.txt](file:///c:/Users/lenovo/OneDrive/Desktop/Mood-Map/jk_emotion_locations.txt)
+A structured text dataset mapping 10 emotion categories to curated Jammu & Kashmir destinations with descriptions. Categories: Peaceful, Adventure, Reflection, Romantic, Spiritual, Joyful, Overwhelmed/Stressed, Curious, Lonely, Energetic.
+
+---
+
+### Main Application
+
+#### [NEW] [app.py](file:///c:/Users/lenovo/OneDrive/Desktop/Mood-Map/app.py)
+Complete Streamlit application with all 7 system architecture modules:
+
+1. **User Interface Layer** – Premium-styled Streamlit UI with custom CSS, sidebar for API key, emotion input via text box + quick-select buttons
+2. **Emotion Processing Module** – Lowercasing, punctuation removal, keyword extraction
+3. **Dataset Loader** – Parses `jk_emotion_locations.txt` into a structured dictionary
+4. **Retrieval Module** – Fuzzy keyword matching of user emotion against dataset categories + synonym mapping
+5. **Prompt Construction** – Builds rich context prompt with emotion + matched locations
+6. **AI Recommendation Engine** – Calls Google Gemini `gemini-2.0-flash` model
+7. **Output Display** – Renders AI response with formatted sections in Streamlit
+
+---
+
+### Project Configuration
+
+#### [NEW] [requirements.txt](file:///c:/Users/lenovo/OneDrive/Desktop/Mood-Map/requirements.txt)
+Dependencies: `streamlit`, `google-generativeai`
+
+#### [NEW] [README.md](file:///c:/Users/lenovo/OneDrive/Desktop/Mood-Map/README.md)
+Project overview, setup instructions, usage guide, and project structure.
+
+## Verification Plan
+
+### Automated Tests
+1. Run `pip install -r requirements.txt` to verify dependency installation
+2. Run `streamlit run app.py` and verify the app starts without errors
+
+### Manual Verification (in Browser)
+1. Open the Streamlit app in browser
+2. Enter a Gemini API key in the sidebar
+3. Type "I feel stressed" and click "Get Recommendations" — verify AI response appears
+4. Click a quick-mood button like "🧘 Peaceful" — verify it auto-fills and generates results
+5. Try "I want adventure" — verify adventure-related destinations appear
